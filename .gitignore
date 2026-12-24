@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project datasets
+data/raw/
+data/processed/
+
+# Database files
+*.duckdb
+*.duckdb.wal
+
+# API keys and secrets
+.env
+.streamlit/secrets.toml
+
+# Virtual environment
+.venv/
+venv/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
