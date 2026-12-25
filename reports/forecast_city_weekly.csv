@@ -1,0 +1,17 @@
+forecast_week,week_start,city,city_forecast_orders,allocation_method
+1,2026-11-23,Bengaluru,1200.5436480181984,Total forecast allocated using recent four-week city-by-weekday shares
+1,2026-11-23,Gurugram,635.6255804704904,Total forecast allocated using recent four-week city-by-weekday shares
+1,2026-11-23,Hyderabad,607.2177109822139,Total forecast allocated using recent four-week city-by-weekday shares
+1,2026-11-23,Mumbai,1094.6130605290973,Total forecast allocated using recent four-week city-by-weekday shares
+2,2026-11-30,Bengaluru,1200.5436480181984,Total forecast allocated using recent four-week city-by-weekday shares
+2,2026-11-30,Gurugram,635.6255804704904,Total forecast allocated using recent four-week city-by-weekday shares
+2,2026-11-30,Hyderabad,607.2177109822139,Total forecast allocated using recent four-week city-by-weekday shares
+2,2026-11-30,Mumbai,1094.6130605290973,Total forecast allocated using recent four-week city-by-weekday shares
+3,2026-12-07,Bengaluru,1200.5436480181984,Total forecast allocated using recent four-week city-by-weekday shares
+3,2026-12-07,Gurugram,635.6255804704904,Total forecast allocated using recent four-week city-by-weekday shares
+3,2026-12-07,Hyderabad,607.2177109822139,Total forecast allocated using recent four-week city-by-weekday shares
+3,2026-12-07,Mumbai,1094.6130605290973,Total forecast allocated using recent four-week city-by-weekday shares
+4,2026-12-14,Bengaluru,1200.5436480181984,Total forecast allocated using recent four-week city-by-weekday shares
+4,2026-12-14,Gurugram,635.6255804704904,Total forecast allocated using recent four-week city-by-weekday shares
+4,2026-12-14,Hyderabad,607.2177109822139,Total forecast allocated using recent four-week city-by-weekday shares
+4,2026-12-14,Mumbai,1094.6130605290973,Total forecast allocated using recent four-week city-by-weekday shares
