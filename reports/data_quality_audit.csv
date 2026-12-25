@@ -1,0 +1,23 @@
+﻿Scope,Check,Rows_before,Affected,Rows_after,Rule
+Raw checks,City spelling,340249,102359,340249,Use canonical city from store_id after verifying each alias.
+Raw checks,UTC timestamps,340249,102224,340249,Convert Z times to IST. Localize app times as IST.
+Raw checks,Day or night would change,340249,17710,340249,Classify by IST hour from 00 up to 04 exclusive.
+Raw checks,Date would change,340249,10423,340249,Use IST calendar dates.
+Raw checks,Launch flag would change,340249,201,340249,Use 28 Sep 2026 midnight IST.
+Raw checks,Missing promo code,340249,280899,340249,Keep blanks. All correspond to zero discount.
+Raw checks,Missing delivery duration,340249,18921,340249,Expected for cancellations and refunds only.
+Raw checks,Unknown customers,340249,917,340249,All coincide with test rows. Do not remove twice.
+Raw checks,Delivered discount above GMV,340249,163,340249,These rows are already flagged as tests.
+Raw checks,Test flag,340249,917,340249,Exclude after deduplication.
+Raw checks,Exact extra copies,340249,1133,340249,Subset of repeated transaction IDs.
+Raw checks,Other extra copies,340249,2569,340249,Verify equivalence after city and time normalization.
+Raw checks,Refund entries,340249,10128,340249,Preserve negative amounts for the parent sale.
+Raw checks,Cancelled entries,340249,8793,340249,Exclude after duplicate and test checks.
+Row count,Remove extra transaction copies,340249,3702,336547,Remove extra transaction copies
+Row count,Exclude distinct tests,336547,900,335647,Exclude distinct tests
+Row count,Exclude cancellations,335647,8661,326986,Exclude cancellations
+Row count,Set refunds aside for linking,326986,10005,316981,Set refunds aside for linking
+Distinct refunds,Unmatched refund,10005,0,10005,Match the ID without -R to the sale and use its placement time.
+Distinct refunds,Refund outside order window,10005,36,10005,Match the ID without -R to the sale and use its placement time.
+Distinct refunds,Refund in different band,10005,4303,10005,Match the ID without -R to the sale and use its placement time.
+Distinct refunds,Refund across launch,10005,33,10005,Match the ID without -R to the sale and use its placement time.
