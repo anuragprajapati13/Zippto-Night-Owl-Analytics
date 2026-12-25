@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 from ask_data import render_chat
 import numpy as np
 import pandas as pd
@@ -21,7 +21,7 @@ GREEN = "#21866B"
 COLORS = {"Day": DAY, "Night": NIGHT, "control": DAY, "free_delivery": NIGHT,
           "Bengaluru": DAY, "Gurugram": "#B78235", "Hyderabad": RED, "Mumbai": NIGHT}
 
-st.set_page_config(page_title="Zippto | Night Owl", page_icon="🌙", layout="wide")
+st.set_page_config(page_title="Zippto | Night Owl", page_icon="ðŸŒ™", layout="wide")
 st.markdown("""
 <style>
 .block-container {max-width: 1440px; padding-top: 2.1rem; padding-bottom: 2rem;}
@@ -43,10 +43,10 @@ def report(name):
     return pd.read_csv(REPORTS / name)
 
 def inr(x, decimals=0):
-    return f"₹{x:,.{decimals}f}" if np.isfinite(x) else "—"
+    return f"â‚¹{x:,.{decimals}f}" if np.isfinite(x) else "â€”"
 
 def pct(x):
-    return f"{x:.2f}%" if np.isfinite(x) else "—"
+    return f"{x:.2f}%" if np.isfinite(x) else "â€”"
 
 def ratio(a, b):
     return a / b if b else np.nan
@@ -62,7 +62,7 @@ def style(fig, height=345):
     return fig
 
 def chart(fig, height=345):
-    st.plotly_chart(style(fig, height), use_container_width=True, config={"displaylogo": False})
+    st.plotly_chart(style(fig, height), width="stretch", config={"displaylogo": False})
 
 def ordered_bands(frame):
     frame = frame.copy()
@@ -95,10 +95,10 @@ def frequency_stats(profiles, cities, weeks, bands, groups):
 
 def week_label(w):
     date = pd.Timestamp("2026-08-03") + pd.Timedelta(weeks=int(w)-1)
-    return f"W{w} · {date.strftime('%d %b')}"
+    return f"W{w} Â· {date.strftime('%d %b')}"
 
 def dataframe(frame):
-    st.dataframe(frame, hide_index=True, use_container_width=True)
+    st.dataframe(frame, hide_index=True, width="stretch")
 
 if not (DATA / "metrics.parquet").exists() or not (DATA / "frequency_profiles.parquet").exists():
     st.error("Dashboard data is missing. Run python src/prepare_dashboard.py from the project root and restart.")
@@ -107,17 +107,17 @@ if not (DATA / "metrics.parquet").exists() or not (DATA / "frequency_profiles.pa
 metrics, profiles = load_data()
 with st.sidebar:
     st.title("Zippto")
-    st.caption("NIGHT OWL · BUSINESS ANALYTICS")
+    st.caption("NIGHT OWL Â· BUSINESS ANALYTICS")
     page = st.radio("Navigate", ["Overview", "Unit economics", "Experiment", "Forecast & customer behaviour", "Business answers", "Ask the Data"], label_visibility="collapsed")
     st.divider()
-    st.markdown("**Filters · overview & economics**")
+    st.markdown("**Filters Â· overview & economics**")
     cities = st.multiselect("City", CITIES, default=CITIES)
     week_range = st.slider("Study week", min_value=9, max_value=16, value=(9,16),
                            help="Week 9 starts September 28, 2026. Week 16 ends November 22.")
     bands = st.multiselect("Hour band (IST)", BANDS, default=BANDS)
     groups = st.multiselect("Experiment group", GROUPS, default=GROUPS,
                             format_func=lambda v: "Free delivery" if v=="free_delivery" else "Control")
-    st.caption("Source: Zippto v1.1 · cleaned delivered orders · IST.")
+    st.caption("Source: Zippto v1.1 Â· cleaned delivered orders Â· IST.")
 
 weeks = list(range(week_range[0], week_range[1]+1))
 group_scope = groups + (["Unallocated"] if set(groups) == set(GROUPS) else [])
@@ -140,7 +140,7 @@ def kpis(frame):
     cols[0].metric("Contribution margin / order", inr(ratio(frame.contribution_margin.sum(), total), 2))
     cols[1].metric("Repeat rate", pct(repeat), help=f"{repeated:,} of {active:,} unique customers ordered at least twice in the selected scope.")
     cols[2].metric("On-time delivery", pct(100 * ratio(frame.on_time_orders.sum(), total)))
-    st.caption(f"Net GMV {inr(frame.net_gmv.sum())}  ·  Total contribution {inr(frame.contribution_margin.sum())}  ·  Repeat rate uses unique customers across all selected weeks and hour bands.")
+    st.caption(f"Net GMV {inr(frame.net_gmv.sum())}  Â·  Total contribution {inr(frame.contribution_margin.sum())}  Â·  Repeat rate uses unique customers across all selected weeks and hour bands.")
 
 if page in ["Overview", "Unit economics"] and (not cities or not bands or not groups):
     show_header("Choose a filter", "Select at least one city, hour band and experiment group.")
@@ -152,7 +152,7 @@ if page in ["Overview", "Unit economics"] and filtered.orders.sum() == 0:
     st.stop()
 
 if page == "Overview":
-    show_header("Night Owl | Executive overview", "28 Sep – 22 Nov 2026 · post-launch operating performance")
+    show_header("Night Owl | Executive overview", "28 Sep â€“ 22 Nov 2026 Â· post-launch operating performance")
     kpis(filtered)
     left, right = st.columns(2)
     with left:
@@ -187,12 +187,12 @@ if page == "Overview":
         fig.update_layout(showlegend=False)
         chart(fig)
     st.subheader("Drill down")
-    dimension = st.selectbox("Drill-down path", ["City → hour band", "Study week → city", "Hour band → individual hour"])
-    if dimension == "City → hour band":
+    dimension = st.selectbox("Drill-down path", ["City â†’ hour band", "Study week â†’ city", "Hour band â†’ individual hour"])
+    if dimension == "City â†’ hour band":
         chosen = st.selectbox("City to inspect", cities)
         drill = aggregate(ordered_bands(filtered.loc[filtered.city.eq(chosen)]), ["hour_band"])
         key, label = "hour_band", "IST hour band"
-    elif dimension == "Study week → city":
+    elif dimension == "Study week â†’ city":
         chosen = st.selectbox("Week to inspect", weeks, format_func=week_label)
         drill = aggregate(filtered.loc[filtered.study_week.eq(chosen)], ["city"])
         key, label = "city", "City"
@@ -222,13 +222,13 @@ elif page == "Unit economics":
     waterfall = go.Figure(go.Waterfall(
         measure=["absolute","relative","relative","relative","total"],
         x=["Net revenue","Rider","Packaging","Night store","Contribution"],
-        y=values[:4]+[0], text=[f"₹{v:,.2f}" for v in values],
+        y=values[:4]+[0], text=[f"â‚¹{v:,.2f}" for v in values],
         textposition="outside", connector={"line":{"color":"#93A1B4"}},
         increasing={"marker":{"color":DAY}}, decreasing={"marker":{"color":RED}},
         totals={"marker":{"color":NIGHT}}))
     waterfall.update_yaxes(title="INR per delivered order")
     chart(waterfall, 400)
-    st.caption("Net revenue = 22% × (GMV − discount) + delivery fee. Refunds are reported separately as net GMV and refunded GMV. Zero-order store-nights remain in all-group economics if present.")
+    st.caption("Net revenue = 22% Ã— (GMV âˆ’ discount) + delivery fee. Refunds are reported separately as net GMV and refunded GMV. Zero-order store-nights remain in all-group economics if present.")
     st.subheader("City and hour-band breakdown")
     table = aggregate(ordered_bands(filtered), ["city", "hour_band"])
     table["revenue_per_order"] = table.net_revenue / table.orders.replace(0,np.nan)
@@ -236,7 +236,7 @@ elif page == "Unit economics":
     st.download_button("Download filtered economics (CSV)", table.to_csv(index=False), "filtered_economics.csv", "text/csv")
 
 elif page == "Experiment":
-    show_header("Free-delivery experiment", "All 42,000 assigned customers · eight post-launch weeks · sidebar filters do not change this readout.")
+    show_header("Free-delivery experiment", "All 42,000 assigned customers Â· eight post-launch weeks Â· sidebar filters do not change this readout.")
     g = report("experiment_group_summary.csv").set_index("experiment_group")
     effects = report("experiment_effects.csv")
     lift = report("experiment_frequency_lift.csv").iloc[0]
@@ -278,7 +278,7 @@ elif page == "Experiment":
     st.caption("Store costs are shared. The variable-margin effect excludes those shared fixed costs. AOV is an order-weighted ratio; inference accounts for repeated customers.")
 
 elif page == "Forecast & customer behaviour":
-    show_header("Demand and customer behaviour", "Forecast and cohort analyses · sidebar filters do not change these reports.")
+    show_header("Demand and customer behaviour", "Forecast and cohort analyses Â· sidebar filters do not change these reports.")
     forecast = report("forecast_weekly.csv")
     st.metric("Expected next-four-week night demand", f"{forecast.forecast_orders.sum():,.0f}")
     city_forecast = report("forecast_city_weekly.csv")
@@ -288,7 +288,7 @@ elif page == "Forecast & customer behaviour":
         st.subheader("Weekly demand forecast by city")
         chart(px.bar(selected, x="week_start", y="city_forecast_orders", color="city", color_discrete_map=COLORS,
                      labels={"week_start":"Week starting","city_forecast_orders":"Expected orders","city":""}))
-    st.caption("Forecast covers 23 Nov – 20 Dec 2026. City forecasts allocate the total using recent weekday shares. Only eight observed weeks; indicative ranges are not calibrated prediction intervals.")
+    st.caption("Forecast covers 23 Nov â€“ 20 Dec 2026. City forecasts allocate the total using recent weekday shares. Only eight observed weeks; indicative ranges are not calibrated prediction intervals.")
     dataframe(forecast[["week_start","forecast_orders","indicative_low","indicative_high","model"]].round(1))
     st.subheader("Daytime orders before and after launch")
     cohorts = report("daytime_cohort_summary.csv")
@@ -304,10 +304,11 @@ elif page == "Ask the Data":
     render_chat(metrics, profiles, REPORTS)
 
 else:
-    show_header("12 business questions", "Reproducible answers from SQL · all prescribed study periods")
+    show_header("12 business questions", "Reproducible answers from SQL Â· all prescribed study periods")
     answers = report("business_answers.csv")
     st.download_button("Download answer table (CSV)", answers.to_csv(index=False), "business_answers.csv", "text/csv")
     for _, row in answers.iterrows():
-        with st.expander(f"Q{row['Question No']} · {row['Business question']}", expanded=False):
+        with st.expander(f"Q{row['Question No']} Â· {row['Business question']}", expanded=False):
             st.write(row["Answer"])
             st.code(row["SQL query"], language="sql")
+
