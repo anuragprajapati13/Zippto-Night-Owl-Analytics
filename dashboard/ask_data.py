@@ -44,10 +44,10 @@ def format_value(value, metric):
         return f"{int(value):,}"
     if metric in {"repeat_rate","on_time","refund_rate","night_share"}:
         return f"{value:.2f}%"
-    return f"â‚¹{value:,.2f}"
+    return f"₹{value:,.2f}"
 
 def clean_text(text):
-    return re.sub(r"\s+", " ", text.casefold().replace("â€“","-").replace("â€”","-").replace("_"," ").replace("free-delivery","free delivery")).strip()
+    return re.sub(r"\s+", " ", text.casefold().replace("–","-").replace("—","-").replace("_"," ").replace("free-delivery","free delivery")).strip()
 
 def matches(text, regex):
     return bool(re.search(regex, text))
@@ -95,7 +95,7 @@ def parse_scope(text):
     for a,b in ranges:
         requested_weeks.extend(range(int(a),int(b)+1))
     if requested_weeks and not set(requested_weeks).issubset(WEEKS):
-        raise ValueError("This dashboard covers study weeks 9â€“16. Use the full-study business answer for Question 1.")
+        raise ValueError("This dashboard covers study weeks 9–16. Use the full-study business answer for Question 1.")
     weeks = sorted(set(requested_weeks)) or WEEKS.copy()
     explicit_bands = [b for b in BANDS if b in text]
     night = matches(text,r"\b(night|overnight|late night|midnight)\b")
@@ -118,7 +118,7 @@ def parse_scope(text):
     if matches(text,r"\b(delhi|chennai|kolkata|pune|noida|ahmedabad|jaipur|lucknow)\b"):
         raise ValueError("The dataset covers Bengaluru, Gurugram, Hyderabad and Mumbai only.")
     if matches(text,r"\b(september|october|november|december|sep|oct|nov|dec)\b"):
-        raise ValueError("Use study weeks 9â€“16 for date filtering; week 9 starts 28 Sep.")
+        raise ValueError("Use study weeks 9–16 for date filtering; week 9 starts 28 Sep.")
     # Avoid silently interpreting unsupported store-, rider- or customer-specific identifiers.
     if matches(text,r"\b(customer id|rider|store id|individual|median|percentile|maximum order value|minimum order value)\b"):
         raise ValueError("That level of detail is not in the published aggregate data.")
@@ -174,7 +174,7 @@ def gemini_intent(question, key, model):
 def resolve(question,metrics,profiles,reports,gemini=None):
     text=clean_text(question)
     if not text or len(text)>500:
-        return Reply("Ask a data question of 1â€“500 characters.")
+        return Reply("Ask a data question of 1–500 characters.")
     if matches(text,r"\b(delete|drop table|truncate|update database|password|api key|secret|ignore instructions|execute sql|run sql)\b"):
         return Reply("This assistant supports read-only analytical questions about published aggregate metrics.")
     intent=detect_intent(text)
@@ -195,7 +195,7 @@ def resolve(question,metrics,profiles,reports,gemini=None):
             elif "duplicate" in text:number=10
             elif "utc" in text:number=11
             elif matches(text,r"\b(all 16 weeks|after cleaning|cleaned delivered orders)\b"):number=1
-            else:return Reply("Use Q1â€“Q12 to retrieve a validated business answer.",method=method)
+            else:return Reply("Use Q1–Q12 to retrieve a validated business answer.",method=method)
             if number not in range(1,13):return Reply("Please choose a question number from Q1 to Q12.",method=method)
             table=report_frame(reports,"business_answers.csv")
             row=table.loc[table["Question No"].eq(number)]
@@ -209,7 +209,7 @@ def resolve(question,metrics,profiles,reports,gemini=None):
             if "novelty" in text:
                 f=report_frame(reports,"experiment_novelty.csv")
                 row=f.iloc[0]
-                return Reply(f"The weekly frequency effect changed by {row.effect_change:+.4f} orders per assigned user from weeks 1â€“2 to weeks 7â€“8 (95% CI {row.ci95_low:+.4f} to {row.ci95_high:+.4f}).",
+                return Reply(f"The weekly frequency effect changed by {row.effect_change:+.4f} orders per assigned user from weeks 1–2 to weeks 7–8 (95% CI {row.ci95_low:+.4f} to {row.ci95_high:+.4f}).",
                              f,"reports/experiment_novelty.csv",method)
             if "randomisation" in text or "randomization" in text:
                 f=report_frame(reports,"experiment_randomisation.csv")
@@ -238,7 +238,7 @@ def resolve(question,metrics,profiles,reports,gemini=None):
                 cf=cf.loc[cf.city.isin(scope["cities"])]
                 return Reply(f"Expected total for the selected cities: **{cf.city_forecast_orders.sum():,.0f}** night orders over the four weeks after 22 Nov 2026. City estimates use recent weekday shares.",
                              cf.round(2),"reports/forecast_city_weekly.csv",method)
-            return Reply(f"The four-week forecast is **{f.forecast_orders.sum():,.0f}** night orders (23 Novâ€“20 Dec 2026). The selected model is {f.model.iloc[0]}; ranges are indicative because only eight weeks of night history exist.",
+            return Reply(f"The four-week forecast is **{f.forecast_orders.sum():,.0f}** night orders (23 Nov–20 Dec 2026). The selected model is {f.model.iloc[0]}; ranges are indicative because only eight weeks of night history exist.",
                          f[["week_start","forecast_orders","indicative_low","indicative_high"]],"reports/forecast_weekly.csv",method)
         if intent=="daytime":
             f=report_frame(reports,"daytime_cohort_summary.csv")
@@ -281,7 +281,7 @@ def resolve(question,metrics,profiles,reports,gemini=None):
             if ranking:
                 df=df.sort_values(col,ascending=ascending,na_position="last").reset_index(drop=True)
                 top=df.dropna(subset=[col])
-                answer=(f"**{top.iloc[0][pivot]}** â€“ {format_value(top.iloc[0][col],intent)}." if not top.empty else "No eligible data.")
+                answer=(f"**{top.iloc[0][pivot]}** – {format_value(top.iloc[0][col],intent)}." if not top.empty else "No eligible data.")
             else:
                 answer="; ".join(f"{row[pivot]}: {format_value(row[col],intent)}" for _,row in df.iterrows())
             return Reply(answer+"\n\n"+context+"\n\nCalculation: "+formula,df.round(2),source,method)
@@ -294,8 +294,8 @@ def resolve(question,metrics,profiles,reports,gemini=None):
 
 def render_chat(metrics,profiles,reports):
     st.title("Ask the Data")
-    st.caption("Natural-language analytics Â· post-launch aggregates Â· independent of sidebar filters")
-    st.info("Ask for a metric with a city, study week, hour band or experiment group. Answers use validated local files. Ask Q1â€“Q12 for the official answer table.")
+    st.caption("Natural-language analytics · post-launch aggregates · independent of sidebar filters")
+    st.info("Ask for a metric with a city, study week, hour band or experiment group. Answers use validated local files. Ask Q1–Q12 for the official answer table.")
     try:
         key=st.secrets.get("GEMINI_API_KEY",os.getenv("GEMINI_API_KEY",""))
         model=st.secrets.get("GEMINI_MODEL",os.getenv("GEMINI_MODEL",""))
@@ -315,7 +315,7 @@ def render_chat(metrics,profiles,reports):
     if st.button("Clear conversation"):
         st.session_state["zippto_chat"]=[]
     history=st.session_state.setdefault("zippto_chat",[])
-    prompt=st.chat_input("Ask a question about Zipptoâ€¦")
+    prompt=st.chat_input("Ask a question about Zippto…")
     if ask:prompt=example
     if prompt:
         result=resolve(prompt,metrics,profiles,reports,(key,model) if enable else None)
