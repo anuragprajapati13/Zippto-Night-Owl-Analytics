@@ -1,0 +1,11 @@
+Metric,Count
+Raw rows,340249
+Duplicate rows removed,3702
+Remaining tests removed,900
+Cancellations excluded,8661
+Refunds linked separately,10005
+Final delivered orders,316981
+Raw UTC rows,102224
+Raw city labels corrected,102359
+Remaining duplicate order IDs,0
+Unmatched refunds,0
