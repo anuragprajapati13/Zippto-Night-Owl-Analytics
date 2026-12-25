@@ -1,0 +1,12 @@
+table_name,row_count
+orders,316981
+refunds,10005
+customers,42000
+stores,28
+riders,240
+experiment_assignment,42000
+rider_cost_by_hour,24
+cost_sheet,1
+data_quality_counts,5
+study_calendar,112
+night_store_calendar,896
