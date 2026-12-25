@@ -1,0 +1,2 @@
+test,control_late_minus_early,treatment_late_minus_early,effect_change,ci95_low,ci95_high,p_value
+Change in weekly treatment effect from launch weeks 1–2 to 7–8,0.003923069562721271,-0.01827187411129017,-0.02219494367401144,-0.027894445871286404,-0.016495441476736473,2.347921843834108e-14
